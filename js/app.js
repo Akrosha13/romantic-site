@@ -312,10 +312,4 @@ function applyTheme(theme) {
   } else {
     spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
   }
-
-  // Подсвечиваем активную кнопку
-  document.querySelectorAll('.debug-buttons button').forEach(b => {
-    const t = b.getAttribute('data-theme') || '';
-    b.classList.toggle('active', t === theme);
-  });
 }
