@@ -3,14 +3,29 @@
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
+  const isNewYear = checkNewYearSeason();
+
+  if (isNewYear) {
+    document.body.classList.add('new-year');
+  }
+
   initNav();
-  initHearts();
+  initFloating(isNewYear);
   initHome();
   initTimeline();
-  initGallery();
+  initCompliments();
   initLetter();
   initSurprise();
 });
+
+/* ---------- Проверка новогоднего сезона (15 дек — 15 янв) ---------- */
+function checkNewYearSeason() {
+  const now = new Date();
+  const m = now.getMonth(); // 0 = январь, 11 = декабрь
+  const d = now.getDate();
+
+  return (m === 11 && d >= 15) || (m === 0 && d <= 15);
+}
 
 /* ---------- Навигация ---------- */
 function initNav() {
@@ -33,26 +48,50 @@ function initNav() {
   });
 }
 
-/* ---------- Плавающие сердечки ---------- */
-function initHearts() {
+/* ---------- Фон: сердечки или снежинки ---------- */
+function initFloating(isNewYear) {
   const container = document.getElementById('heartsBg');
-  const symbols   = ['❤', '💕', '💗', '♡'];
 
-  function createHeart() {
-    const heart = document.createElement('div');
-    heart.className   = 'floating-heart';
-    heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-    heart.style.left       = Math.random() * 100 + 'vw';
-    heart.style.fontSize   = (12 + Math.random() * 20) + 'px';
-    const duration = 7 + Math.random() * 7;
-    heart.style.animationDuration = duration + 's';
+  if (isNewYear) {
+    const symbols = ['❄', '❅', '❆', '✻', '✼', '❉'];
 
-    container.appendChild(heart);
-    setTimeout(() => heart.remove(), duration * 1000);
+    function createSnowflake() {
+      const el = document.createElement('div');
+      el.className   = 'snowflake';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left     = Math.random() * 100 + 'vw';
+      el.style.fontSize = (10 + Math.random() * 20) + 'px';
+      el.style.opacity  = 0.35 + Math.random() * 0.5;
+
+      const duration = 6 + Math.random() * 8;
+      el.style.animationDuration = duration + 's';
+
+      container.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    setInterval(createSnowflake, 400);
+    createSnowflake();
+  } else {
+    const symbols = ['❤', '💕', '💗', '♡'];
+
+    function createHeart() {
+      const el = document.createElement('div');
+      el.className   = 'floating-heart';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left     = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 20) + 'px';
+
+      const duration = 7 + Math.random() * 7;
+      el.style.animationDuration = duration + 's';
+
+      container.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    setInterval(createHeart, 600);
+    createHeart();
   }
-
-  setInterval(createHeart, 600);
-  createHeart();
 }
 
 /* ---------- Главная: приветствие и счётчик ---------- */
@@ -84,6 +123,7 @@ function initHome() {
 /* ---------- Таймлайн ---------- */
 function initTimeline() {
   const container = document.getElementById('timeline');
+
   CONFIG.timeline.forEach((item, i) => {
     const el = document.createElement('div');
     el.className = 'timeline-item ' + (i % 2 === 0 ? 'left' : 'right');
@@ -99,17 +139,17 @@ function initTimeline() {
   });
 }
 
-/* ---------- Галерея ---------- */
-function initGallery() {
-  const grid = document.getElementById('galleryGrid');
-  CONFIG.gallery.forEach(item => {
+/* ---------- Комплименты ---------- */
+function initCompliments() {
+  const grid = document.getElementById('complimentsGrid');
+
+  CONFIG.compliments.forEach(item => {
     const el = document.createElement('div');
-    el.className = 'gallery-item';
+    el.className = 'compliment-card';
     el.innerHTML = `
-      <img src="${item.src}" alt="${item.caption}"
-           onerror="this.style.display='none';
-                    this.parentElement.classList.add('placeholder')">
-      <span class="gallery-caption">${item.caption}</span>
+      <span class="compliment-icon">${item.icon}</span>
+      <h3>${item.title}</h3>
+      <p>${item.text}</p>
     `;
     grid.appendChild(el);
   });
@@ -137,6 +177,7 @@ function initLetter() {
 function typewriter(el, text) {
   el.textContent = '';
   let i = 0;
+
   (function type() {
     if (i < text.length) {
       el.textContent += text.charAt(i++);
