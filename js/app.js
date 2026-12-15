@@ -243,7 +243,7 @@ function initDebugPanel() {
       <button data-theme="halloween">🎃 Хэллоуин</button>
       <button data-theme="birthday">🎂 День рождения</button>
     </div>
-    <p class="debug-hint">Ctrl + Shift + D — показать/скрыть</p>
+    <p class="debug-hint">Ctrl + Shift + Alt + D или 3 клика по ❤️</p>
   `;
   document.body.appendChild(panel);
 
@@ -253,43 +253,33 @@ function initDebugPanel() {
   // Переключение тем
   panel.querySelectorAll('.debug-buttons button').forEach(btn => {
     btn.addEventListener('click', () => {
-      const theme = btn.dataset.theme;
-      applyTheme(theme);
+      applyTheme(btn.dataset.theme);
     });
   });
 
-  // Горячая клавиша: Ctrl + Shift + D
+  // Способ 1: Ctrl + Shift + Alt + D
   document.addEventListener('keydown', (e) => {
-    if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+    if (e.ctrlKey && e.shiftKey && e.altKey && (e.key === 'D' || e.key === 'd')) {
       e.preventDefault();
       panel.classList.toggle('open');
     }
   });
-}
 
-function applyTheme(theme) {
-  // Убираем все темы
-  THEMES.forEach(t => document.body.classList.remove(t));
+  // Способ 2: тройной клик по сердечку
+  const heart = document.querySelector('.big-heart');
+  if (heart) {
+    let clicks = 0;
+    let timer = null;
 
-  // Включаем нужную
-  if (theme) document.body.classList.add(theme);
+    heart.addEventListener('click', () => {
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(() => { clicks = 0; }, 600);
 
-  // Перезапускаем фон
-  const container = document.getElementById('heartsBg');
-  container.innerHTML = '';
-
-  if (theme === 'halloween') {
-    spawnFloating(container, ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'], 700, 'snowflake', 14, 20);
-  } else if (theme === 'new-year') {
-    spawnFloating(container, ['❄', '❅', '❆', '✻', '✼', '❉'], 400, 'snowflake', 10, 20);
-  } else if (theme === 'birthday') {
-    spawnFloating(container, ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'], 500, 'snowflake', 14, 20);
-  } else {
-    spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
+      if (clicks === 3) {
+        clicks = 0;
+        panel.classList.toggle('open');
+      }
+    });
   }
-
-  // Подсвечиваем активную кнопку
-  document.querySelectorAll('.debug-buttons button').forEach(b => {
-    b.classList.toggle('active', b.dataset.theme === theme);
-  });
 }
