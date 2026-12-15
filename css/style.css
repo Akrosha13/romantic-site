@@ -484,9 +484,7 @@ body.new-year .counter-item {
 body.new-year .counter-num { color: #ffd700; }
 body.new-year .counter-label { color: #a0a0c0; }
 
-body.new-year .nav {
-  background: rgba(20, 20, 45, 0.85);
-}
+body.new-year .nav { background: rgba(20, 20, 45, 0.85); }
 body.new-year .nav-link { color: #ffd700; }
 body.new-year .nav-link:hover { background: rgba(255, 215, 0, 0.15); }
 body.new-year .nav-link.active {
@@ -522,22 +520,103 @@ body.new-year .compliment-card h3 { color: #ffd700; }
 body.new-year .envelope-body {
   background: linear-gradient(135deg, #2a2a4a, #1a1a3a);
 }
-body.new-year .envelope-flap {
-  border-top-color: #3a3a5a;
-}
+body.new-year .envelope-flap { border-top-color: #3a3a5a; }
 body.new-year .envelope-body p { color: #ffd700; }
 
-/* Гирлянда на навигации */
-body.new-year .nav::after {
-  content: '🎄 🎅 🎁 ⛄ 🎄 🎅 🎁 ⛄';
+/* ============================================
+   НОВОГОДНИЕ УКРАШЕНИЯ (дополнения)
+   ============================================ */
+
+/* --- Санта-шапка на заголовке --- */
+body.new-year #greeting {
+  position: relative;
+}
+
+body.new-year #greeting::before {
+  content: '';
   position: absolute;
-  bottom: -22px;
-  left: 0; right: 0;
-  text-align: center;
-  font-size: 14px;
-  letter-spacing: 8px;
-  opacity: 0.85;
+  top: -44px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 70px;
+  height: 50px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M15,75 Q10,35 50,10 Q80,5 90,40 L80,46 Q70,25 50,25 Q30,35 30,75 Z' fill='%23d62828'/%3E%3Ccircle cx='88' cy='42' r='10' fill='%23ffffff'/%3E%3Crect x='10' y='68' width='80' height='12' rx='6' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
   pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  z-index: 5;
+}
+
+/* --- Ёлка в углу главной карточки --- */
+body.new-year .home-content {
+  position: relative;
+  overflow: visible;
+}
+
+body.new-year .home-content::before {
+  content: '🎄';
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 50px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+  transform-origin: bottom center;
+  animation: sway 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+/* --- Гирлянда на навигации (цветные лампочки) --- */
+body.new-year .nav::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background-image:
+    radial-gradient(circle, #ff4444 5px, transparent 6px),
+    radial-gradient(circle, #ffd700 5px, transparent 6px),
+    radial-gradient(circle, #4ade80 5px, transparent 6px),
+    radial-gradient(circle, #60a5fa 5px, transparent 6px),
+    radial-gradient(circle, #f472b6 5px, transparent 6px);
+  background-size: 60px 20px;
+  background-position: 0 0, 12px 4px, 24px 0, 36px 4px, 48px 0;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  animation: lightPulse 1.5s infinite alternate;
+  z-index: 99;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+}
+
+/* --- Подвесные игрушки под навигацией --- */
+body.new-year .nav::before {
+  content: '🔴 🟡 🟢 🔵 🎁 ⛄ 🎅 🔔 🔴 🟡 🟢 🔵';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 4px;
+  padding-top: 6px;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: lightPulse 2.2s infinite alternate;
+  z-index: 98;
+}
+
+/* --- Анимации --- */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@keyframes lightPulse {
+  0%   { opacity: 0.65; filter: brightness(0.85); }
+  100% { opacity: 1;    filter: brightness(1.35); }
 }
 
 /* ============================================
@@ -580,4 +659,18 @@ body.new-year .nav::after {
 
   .letter-content { padding: 28px 22px; }
   #letterText { font-size: 15px; }
+
+  /* Новогодние украшения на мобильном — чуть меньше */
+  body.new-year .home-content::before {
+    font-size: 38px;
+    top: 6px;
+    right: 8px;
+  }
+  body.new-year #greeting::before {
+    width: 54px;
+    height: 38px;
+    top: -34px;
+  }
+  body.new-year .nav::before { font-size: 11px; letter-spacing: 2px; }
+  body.new-year .nav::after  { background-size: 48px 16px; height: 16px; }
 }
