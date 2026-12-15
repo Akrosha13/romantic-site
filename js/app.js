@@ -66,7 +66,9 @@ function initNav() {
   });
 }
 
-/* ---------- Фон ---------- */
+/* ---------- Фон: сердечки / снежинки / тыквы / конфетти ---------- */
+let floatingTimer = null;
+
 function initFloating(isNewYear, isHalloween, isBirthday) {
   const container = document.getElementById('heartsBg');
   container.innerHTML = '';
@@ -86,8 +88,6 @@ function initFloating(isNewYear, isHalloween, isBirthday) {
   spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
 }
 
-let floatingTimer = null;
-
 function spawnFloating(container, symbols, interval, className, minSize, maxSize) {
   if (floatingTimer) {
     clearInterval(floatingTimer);
@@ -100,7 +100,10 @@ function spawnFloating(container, symbols, interval, className, minSize, maxSize
     el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     el.style.left     = Math.random() * 100 + 'vw';
     el.style.fontSize = (minSize + Math.random() * (maxSize - minSize)) + 'px';
-    if (className === 'snowflake') el.style.opacity = 0.35 + Math.random() * 0.5;
+
+    if (className === 'snowflake') {
+      el.style.opacity = 0.35 + Math.random() * 0.5;
+    }
 
     const duration = 6 + Math.random() * 8;
     el.style.animationDuration = duration + 's';
@@ -247,17 +250,21 @@ function initDebugPanel() {
   `;
   document.body.appendChild(panel);
 
-  const closeBtn = panel.querySelector('.debug-close');
-  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
-
-  // Переключение тем
-  panel.querySelectorAll('.debug-buttons button').forEach(btn => {
-    btn.addEventListener('click', () => {
-      applyTheme(btn.dataset.theme);
-    });
+  // Закрытие
+  panel.querySelector('.debug-close').addEventListener('click', () => {
+    panel.classList.remove('open');
   });
 
-  // Способ 1: Ctrl + Shift + Alt + D
+  // Переключение тем — делегирование (надёжнее)
+  panel.addEventListener('click', (e) => {
+    const btn = e.target.closest('.debug-buttons button');
+    if (!btn) return;
+
+    const theme = btn.getAttribute('data-theme') || '';
+    applyTheme(theme);
+  });
+
+  // Горячая клавиша: Ctrl + Shift + Alt + D
   document.addEventListener('keydown', (e) => {
     if (e.ctrlKey && e.shiftKey && e.altKey && (e.key === 'D' || e.key === 'd')) {
       e.preventDefault();
@@ -265,7 +272,7 @@ function initDebugPanel() {
     }
   });
 
-  // Способ 2: тройной клик по сердечку
+  // Тройной клик по сердечку
   const heart = document.querySelector('.big-heart');
   if (heart) {
     let clicks = 0;
@@ -282,4 +289,33 @@ function initDebugPanel() {
       }
     });
   }
+}
+
+/* ---------- Применение темы ---------- */
+function applyTheme(theme) {
+  // Убираем все темы
+  THEMES.forEach(t => document.body.classList.remove(t));
+
+  // Включаем нужную
+  if (theme) document.body.classList.add(theme);
+
+  // Перезапускаем фон
+  const container = document.getElementById('heartsBg');
+  container.innerHTML = '';
+
+  if (theme === 'halloween') {
+    spawnFloating(container, ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'], 700, 'snowflake', 14, 20);
+  } else if (theme === 'new-year') {
+    spawnFloating(container, ['❄', '❅', '❆', '✻', '✼', '❉'], 400, 'snowflake', 10, 20);
+  } else if (theme === 'birthday') {
+    spawnFloating(container, ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'], 500, 'snowflake', 14, 20);
+  } else {
+    spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
+  }
+
+  // Подсвечиваем активную кнопку
+  document.querySelectorAll('.debug-buttons button').forEach(b => {
+    const t = b.getAttribute('data-theme') || '';
+    b.classList.toggle('active', t === theme);
+  });
 }
