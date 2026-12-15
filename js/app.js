@@ -3,14 +3,14 @@
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  const isNewYear = checkNewYearSeason();
+  const isNewYear  = checkNewYearSeason();
+  const isHalloween = checkHalloweenSeason();
 
-  if (isNewYear) {
-    document.body.classList.add('new-year');
-  }
+  if (isNewYear)  document.body.classList.add('new-year');
+  if (isHalloween) document.body.classList.add('halloween');
 
   initNav();
-  initFloating(isNewYear);
+  initFloating(isNewYear, isHalloween);
   initHome();
   initTimeline();
   initCompliments();
@@ -18,13 +18,20 @@ document.addEventListener('DOMContentLoaded', () => {
   initSurprise();
 });
 
-/* ---------- Проверка новогоднего сезона (15 дек — 15 янв) ---------- */
+/* ---------- Новогодний сезон (15 дек — 15 янв) ---------- */
 function checkNewYearSeason() {
   const now = new Date();
-  const m = now.getMonth(); // 0 = январь, 11 = декабрь
+  const m = now.getMonth();
   const d = now.getDate();
-
   return (m === 11 && d >= 15) || (m === 0 && d <= 15);
+}
+
+/* ---------- Хэллоуинский сезон (25 окт — 2 ноя) ---------- */
+function checkHalloweenSeason() {
+  const now = new Date();
+  const m = now.getMonth(); // 9 = октябрь, 10 = ноябрь
+  const d = now.getDate();
+  return (m === 9 && d >= 25) || (m === 10 && d <= 2);
 }
 
 /* ---------- Навигация ---------- */
@@ -48,9 +55,32 @@ function initNav() {
   });
 }
 
-/* ---------- Фон: сердечки или снежинки ---------- */
-function initFloating(isNewYear) {
+/* ---------- Фон: сердечки / снежинки / летучие мыши ---------- */
+function initFloating(isNewYear, isHalloween) {
   const container = document.getElementById('heartsBg');
+
+  if (isHalloween) {
+    const symbols = ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'];
+
+    function createSpooky() {
+      const el = document.createElement('div');
+      el.className   = 'snowflake'; // используем тот же класс для падения
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left     = Math.random() * 100 + 'vw';
+      el.style.fontSize = (14 + Math.random() * 20) + 'px';
+      el.style.opacity  = 0.35 + Math.random() * 0.5;
+
+      const duration = 7 + Math.random() * 7;
+      el.style.animationDuration = duration + 's';
+
+      container.appendChild(el);
+      setTimeout(() => el.remove(), duration * 1000);
+    }
+
+    setInterval(createSpooky, 700);
+    createSpooky();
+    return;
+  }
 
   if (isNewYear) {
     const symbols = ['❄', '❅', '❆', '✻', '✼', '❉'];
@@ -72,29 +102,31 @@ function initFloating(isNewYear) {
 
     setInterval(createSnowflake, 400);
     createSnowflake();
-  } else {
-    const symbols = ['❤', '💕', '💗', '♡'];
-
-    function createHeart() {
-      const el = document.createElement('div');
-      el.className   = 'floating-heart';
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left     = Math.random() * 100 + 'vw';
-      el.style.fontSize = (12 + Math.random() * 20) + 'px';
-
-      const duration = 7 + Math.random() * 7;
-      el.style.animationDuration = duration + 's';
-
-      container.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
-
-    setInterval(createHeart, 600);
-    createHeart();
+    return;
   }
+
+  // Обычные сердечки
+  const symbols = ['❤', '💕', '💗', '♡'];
+
+  function createHeart() {
+    const el = document.createElement('div');
+    el.className   = 'floating-heart';
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left     = Math.random() * 100 + 'vw';
+    el.style.fontSize = (12 + Math.random() * 20) + 'px';
+
+    const duration = 7 + Math.random() * 7;
+    el.style.animationDuration = duration + 's';
+
+    container.appendChild(el);
+    setTimeout(() => el.remove(), duration * 1000);
+  }
+
+  setInterval(createHeart, 600);
+  createHeart();
 }
 
-/* ---------- Главная: приветствие и счётчик ---------- */
+/* ---------- Главная ---------- */
 function initHome() {
   document.getElementById('greeting').textContent = CONFIG.greeting;
   document.getElementById('subtitle').textContent = CONFIG.subtitle;
@@ -186,7 +218,7 @@ function typewriter(el, text) {
   })();
 }
 
-/* ---------- Сюрприз-кнопка ---------- */
+/* ---------- Сюрприз ---------- */
 function initSurprise() {
   const btn = document.getElementById('surpriseBtn');
   const out = document.getElementById('surprise');
