@@ -3,14 +3,16 @@
 // ============================================
 
 document.addEventListener('DOMContentLoaded', () => {
-  const isNewYear  = checkNewYearSeason();
+  const isNewYear   = checkNewYearSeason();
   const isHalloween = checkHalloweenSeason();
+  const isBirthday  = checkBirthdaySeason();
 
-  if (isNewYear)  document.body.classList.add('new-year');
+  if (isNewYear)   document.body.classList.add('new-year');
   if (isHalloween) document.body.classList.add('halloween');
+  if (isBirthday)  document.body.classList.add('birthday');
 
   initNav();
-  initFloating(isNewYear, isHalloween);
+  initFloating(isNewYear, isHalloween, isBirthday);
   initHome();
   initTimeline();
   initCompliments();
@@ -29,9 +31,17 @@ function checkNewYearSeason() {
 /* ---------- Хэллоуинский сезон (25 окт — 2 ноя) ---------- */
 function checkHalloweenSeason() {
   const now = new Date();
-  const m = now.getMonth(); // 9 = октябрь, 10 = ноябрь
+  const m = now.getMonth();
   const d = now.getDate();
   return (m === 9 && d >= 25) || (m === 10 && d <= 2);
+}
+
+/* ---------- День рождения (13 — 15 февраля) ---------- */
+function checkBirthdaySeason() {
+  const now = new Date();
+  const m = now.getMonth(); // 1 = февраль
+  const d = now.getDate();
+  return m === 1 && d >= 13 && d <= 15;
 }
 
 /* ---------- Навигация ---------- */
@@ -55,75 +65,50 @@ function initNav() {
   });
 }
 
-/* ---------- Фон: сердечки / снежинки / летучие мыши ---------- */
-function initFloating(isNewYear, isHalloween) {
+/* ---------- Фон: сердечки / снежинки / тыквы / конфетти ---------- */
+function initFloating(isNewYear, isHalloween, isBirthday) {
   const container = document.getElementById('heartsBg');
 
   if (isHalloween) {
     const symbols = ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'];
-
-    function createSpooky() {
-      const el = document.createElement('div');
-      el.className   = 'snowflake'; // используем тот же класс для падения
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left     = Math.random() * 100 + 'vw';
-      el.style.fontSize = (14 + Math.random() * 20) + 'px';
-      el.style.opacity  = 0.35 + Math.random() * 0.5;
-
-      const duration = 7 + Math.random() * 7;
-      el.style.animationDuration = duration + 's';
-
-      container.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
-
-    setInterval(createSpooky, 700);
-    createSpooky();
+    spawnFloating(container, symbols, 700, 'snowflake', 14, 20);
     return;
   }
 
   if (isNewYear) {
     const symbols = ['❄', '❅', '❆', '✻', '✼', '❉'];
-
-    function createSnowflake() {
-      const el = document.createElement('div');
-      el.className   = 'snowflake';
-      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
-      el.style.left     = Math.random() * 100 + 'vw';
-      el.style.fontSize = (10 + Math.random() * 20) + 'px';
-      el.style.opacity  = 0.35 + Math.random() * 0.5;
-
-      const duration = 6 + Math.random() * 8;
-      el.style.animationDuration = duration + 's';
-
-      container.appendChild(el);
-      setTimeout(() => el.remove(), duration * 1000);
-    }
-
-    setInterval(createSnowflake, 400);
-    createSnowflake();
+    spawnFloating(container, symbols, 400, 'snowflake', 10, 20);
     return;
   }
 
-  // Обычные сердечки
-  const symbols = ['❤', '💕', '💗', '♡'];
+  if (isBirthday) {
+    const symbols = ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'];
+    spawnFloating(container, symbols, 500, 'snowflake', 14, 20);
+    return;
+  }
 
-  function createHeart() {
+  const symbols = ['❤', '💕', '💗', '♡'];
+  spawnFloating(container, symbols, 600, 'floating-heart', 12, 20, true);
+}
+
+function spawnFloating(container, symbols, interval, className, minSize, maxSize, fromBottom = false) {
+  function create() {
     const el = document.createElement('div');
-    el.className   = 'floating-heart';
+    el.className   = className;
     el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
     el.style.left     = Math.random() * 100 + 'vw';
-    el.style.fontSize = (12 + Math.random() * 20) + 'px';
+    el.style.fontSize = (minSize + Math.random() * (maxSize - minSize)) + 'px';
+    if (className === 'snowflake') el.style.opacity = 0.35 + Math.random() * 0.5;
 
-    const duration = 7 + Math.random() * 7;
+    const duration = 6 + Math.random() * 8;
     el.style.animationDuration = duration + 's';
 
     container.appendChild(el);
     setTimeout(() => el.remove(), duration * 1000);
   }
 
-  setInterval(createHeart, 600);
-  createHeart();
+  setInterval(create, interval);
+  create();
 }
 
 /* ---------- Главная ---------- */
