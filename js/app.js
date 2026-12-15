@@ -2,6 +2,8 @@
 //  ЛОГИКА САЙТА
 // ============================================
 
+const THEMES = ['new-year', 'halloween', 'birthday'];
+
 document.addEventListener('DOMContentLoaded', () => {
   const isNewYear   = checkNewYearSeason();
   const isHalloween = checkHalloweenSeason();
@@ -18,9 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initCompliments();
   initLetter();
   initSurprise();
+  initDebugPanel();
 });
 
-/* ---------- Новогодний сезон (15 дек — 15 янв) ---------- */
+/* ---------- Сезоны ---------- */
 function checkNewYearSeason() {
   const now = new Date();
   const m = now.getMonth();
@@ -28,7 +31,6 @@ function checkNewYearSeason() {
   return (m === 11 && d >= 15) || (m === 0 && d <= 15);
 }
 
-/* ---------- Хэллоуинский сезон (25 окт — 2 ноя) ---------- */
 function checkHalloweenSeason() {
   const now = new Date();
   const m = now.getMonth();
@@ -36,10 +38,9 @@ function checkHalloweenSeason() {
   return (m === 9 && d >= 25) || (m === 10 && d <= 2);
 }
 
-/* ---------- День рождения (13 — 15 февраля) ---------- */
 function checkBirthdaySeason() {
   const now = new Date();
-  const m = now.getMonth(); // 1 = февраль
+  const m = now.getMonth();
   const d = now.getDate();
   return m === 1 && d >= 13 && d <= 15;
 }
@@ -65,33 +66,34 @@ function initNav() {
   });
 }
 
-/* ---------- Фон: сердечки / снежинки / тыквы / конфетти ---------- */
+/* ---------- Фон ---------- */
 function initFloating(isNewYear, isHalloween, isBirthday) {
   const container = document.getElementById('heartsBg');
+  container.innerHTML = '';
 
   if (isHalloween) {
-    const symbols = ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'];
-    spawnFloating(container, symbols, 700, 'snowflake', 14, 20);
+    spawnFloating(container, ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'], 700, 'snowflake', 14, 20);
     return;
   }
-
   if (isNewYear) {
-    const symbols = ['❄', '❅', '❆', '✻', '✼', '❉'];
-    spawnFloating(container, symbols, 400, 'snowflake', 10, 20);
+    spawnFloating(container, ['❄', '❅', '❆', '✻', '✼', '❉'], 400, 'snowflake', 10, 20);
     return;
   }
-
   if (isBirthday) {
-    const symbols = ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'];
-    spawnFloating(container, symbols, 500, 'snowflake', 14, 20);
+    spawnFloating(container, ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'], 500, 'snowflake', 14, 20);
     return;
   }
-
-  const symbols = ['❤', '💕', '💗', '♡'];
-  spawnFloating(container, symbols, 600, 'floating-heart', 12, 20, true);
+  spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
 }
 
-function spawnFloating(container, symbols, interval, className, minSize, maxSize, fromBottom = false) {
+let floatingTimer = null;
+
+function spawnFloating(container, symbols, interval, className, minSize, maxSize) {
+  if (floatingTimer) {
+    clearInterval(floatingTimer);
+    floatingTimer = null;
+  }
+
   function create() {
     const el = document.createElement('div');
     el.className   = className;
@@ -107,7 +109,7 @@ function spawnFloating(container, symbols, interval, className, minSize, maxSize
     setTimeout(() => el.remove(), duration * 1000);
   }
 
-  setInterval(create, interval);
+  floatingTimer = setInterval(create, interval);
   create();
 }
 
@@ -220,5 +222,74 @@ function initSurprise() {
     out.classList.remove('show');
     void out.offsetWidth;
     out.classList.add('show');
+  });
+}
+
+/* ============================================
+   СКРЫТАЯ ДЕБАГ-ПАНЕЛЬ
+   ============================================ */
+function initDebugPanel() {
+  const panel = document.createElement('div');
+  panel.id = 'debugPanel';
+  panel.className = 'debug-panel';
+  panel.innerHTML = `
+    <div class="debug-header">
+      <span>🐞 Дебаг-панель</span>
+      <button class="debug-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="debug-buttons">
+      <button data-theme="">Обычная</button>
+      <button data-theme="new-year">🎄 Новый год</button>
+      <button data-theme="halloween">🎃 Хэллоуин</button>
+      <button data-theme="birthday">🎂 День рождения</button>
+    </div>
+    <p class="debug-hint">Ctrl + Shift + D — показать/скрыть</p>
+  `;
+  document.body.appendChild(panel);
+
+  const closeBtn = panel.querySelector('.debug-close');
+  closeBtn.addEventListener('click', () => panel.classList.remove('open'));
+
+  // Переключение тем
+  panel.querySelectorAll('.debug-buttons button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const theme = btn.dataset.theme;
+      applyTheme(theme);
+    });
+  });
+
+  // Горячая клавиша: Ctrl + Shift + D
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && (e.key === 'D' || e.key === 'd')) {
+      e.preventDefault();
+      panel.classList.toggle('open');
+    }
+  });
+}
+
+function applyTheme(theme) {
+  // Убираем все темы
+  THEMES.forEach(t => document.body.classList.remove(t));
+
+  // Включаем нужную
+  if (theme) document.body.classList.add(theme);
+
+  // Перезапускаем фон
+  const container = document.getElementById('heartsBg');
+  container.innerHTML = '';
+
+  if (theme === 'halloween') {
+    spawnFloating(container, ['🦇', '🕷️', '🕸️', '👻', '🎃', '🦇', '🕷️'], 700, 'snowflake', 14, 20);
+  } else if (theme === 'new-year') {
+    spawnFloating(container, ['❄', '❅', '❆', '✻', '✼', '❉'], 400, 'snowflake', 10, 20);
+  } else if (theme === 'birthday') {
+    spawnFloating(container, ['🎈', '🎉', '🎁', '✨', '🎂', '💖', '🎊'], 500, 'snowflake', 14, 20);
+  } else {
+    spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
+  }
+
+  // Подсвечиваем активную кнопку
+  document.querySelectorAll('.debug-buttons button').forEach(b => {
+    b.classList.toggle('active', b.dataset.theme === theme);
   });
 }
