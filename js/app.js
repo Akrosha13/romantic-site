@@ -246,7 +246,6 @@ function initDebugPanel() {
       <button data-theme="halloween">🎃 Хэллоуин</button>
       <button data-theme="birthday">🎂 День рождения</button>
     </div>
-    <p class="debug-hint">Ctrl + Shift + Alt + D или 3 клика по ❤️</p>
   `;
   document.body.appendChild(panel);
 
@@ -255,7 +254,7 @@ function initDebugPanel() {
     panel.classList.remove('open');
   });
 
-  // Переключение тем — делегирование (надёжнее)
+  // Переключение тем
   panel.addEventListener('click', (e) => {
     const btn = e.target.closest('.debug-buttons button');
     if (!btn) return;
@@ -271,24 +270,7 @@ function initDebugPanel() {
       panel.classList.toggle('open');
     }
   });
-
-  // Тройной клик по сердечку
-  const heart = document.querySelector('.big-heart');
-  if (heart) {
-    let clicks = 0;
-    let timer = null;
-
-    heart.addEventListener('click', () => {
-      clicks++;
-      clearTimeout(timer);
-      timer = setTimeout(() => { clicks = 0; }, 600);
-
-      if (clicks === 3) {
-        clicks = 0;
-        panel.classList.toggle('open');
-      }
-    });
-  }
+}
 }
 
 /* ---------- Применение темы ---------- */
