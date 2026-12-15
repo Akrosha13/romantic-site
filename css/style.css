@@ -451,4 +451,482 @@ main {
    НОВОГОДНЯЯ ТЕМА
    ============================================ */
 body.new-year {
-  background:
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #e8e8e8;
+}
+
+body.new-year .home-content,
+body.new-year .timeline-card,
+body.new-year .letter-content {
+  background: rgba(30, 30, 60, 0.92);
+  color: #e8e8e8;
+}
+
+body.new-year .home-content h1,
+body.new-year .section-title,
+body.new-year .timeline-card h3,
+body.new-year .letter-content h2 {
+  color: #ffd700;
+}
+
+body.new-year .home-content > p,
+body.new-year .timeline-card p,
+body.new-year #letterText,
+body.new-year .compliment-card p {
+  color: #c8c8d8;
+}
+
+body.new-year .counter-item {
+  background: linear-gradient(135deg, #2a2a4a, #1a1a3a);
+  box-shadow: 0 6px 16px rgba(255, 215, 0, 0.15);
+}
+
+body.new-year .counter-num { color: #ffd700; }
+body.new-year .counter-label { color: #a0a0c0; }
+
+body.new-year .nav { background: rgba(20, 20, 45, 0.85); }
+body.new-year .nav-link { color: #ffd700; }
+body.new-year .nav-link:hover { background: rgba(255, 215, 0, 0.15); }
+body.new-year .nav-link.active {
+  background: #ffd700;
+  color: #1a1a2e;
+}
+
+body.new-year .btn {
+  background: linear-gradient(135deg, #ffd700, #ffb347);
+  color: #1a1a2e;
+  box-shadow: 0 8px 20px rgba(255, 215, 0, 0.35);
+}
+body.new-year .surprise { color: #ffd700; }
+
+body.new-year .timeline::before {
+  background: linear-gradient(to bottom, transparent, #ffd700, transparent);
+}
+body.new-year .timeline-dot {
+  background: #ffd700;
+  box-shadow: 0 0 0 4px rgba(255, 215, 0, 0.25);
+}
+body.new-year .timeline-date { color: #ffd700; }
+
+body.new-year .compliment-card {
+  background: rgba(30, 30, 60, 0.92);
+  box-shadow: 0 12px 30px rgba(255, 215, 0, 0.18);
+}
+body.new-year .compliment-card::before {
+  background: linear-gradient(90deg, #ffd700, #ffb347);
+}
+body.new-year .compliment-card h3 { color: #ffd700; }
+
+body.new-year .envelope-body {
+  background: linear-gradient(135deg, #2a2a4a, #1a1a3a);
+}
+body.new-year .envelope-flap { border-top-color: #3a3a5a; }
+body.new-year .envelope-body p { color: #ffd700; }
+
+/* Новогодние украшения */
+body.new-year #greeting { position: relative; }
+
+body.new-year #greeting::before {
+  content: '';
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 70px;
+  height: 50px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 80'%3E%3Cpath d='M15,75 Q10,35 50,10 Q80,5 90,40 L80,46 Q70,25 50,25 Q30,35 30,75 Z' fill='%23d62828'/%3E%3Ccircle cx='88' cy='42' r='10' fill='%23ffffff'/%3E%3Crect x='10' y='68' width='80' height='12' rx='6' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  z-index: 5;
+}
+
+body.new-year .home-content {
+  position: relative;
+  overflow: visible;
+}
+
+body.new-year .home-content::before {
+  content: '🎄';
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 50px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
+  transform-origin: bottom center;
+  animation: sway 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+body.new-year .nav::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background-image:
+    radial-gradient(circle, #ff4444 5px, transparent 6px),
+    radial-gradient(circle, #ffd700 5px, transparent 6px),
+    radial-gradient(circle, #4ade80 5px, transparent 6px),
+    radial-gradient(circle, #60a5fa 5px, transparent 6px),
+    radial-gradient(circle, #f472b6 5px, transparent 6px);
+  background-size: 60px 20px;
+  background-position: 0 0, 12px 4px, 24px 0, 36px 4px, 48px 0;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  animation: lightPulse 1.5s infinite alternate;
+  z-index: 99;
+  filter: drop-shadow(0 0 4px rgba(255, 215, 0, 0.6));
+}
+
+body.new-year .nav::before {
+  content: '🔴 🟡 🟢 🔵 🎁 ⛄ 🎅 🔔 🔴 🟡 🟢 🔵';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 4px;
+  padding-top: 6px;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: lightPulse 2.2s infinite alternate;
+  z-index: 98;
+}
+
+/* ============================================
+   ХЭЛЛОУИНСКАЯ ТЕМА
+   ============================================ */
+body.halloween {
+  background: linear-gradient(135deg, #1a0a2e 0%, #2d1b3d 50%, #0f0a1a 100%);
+  color: #e8d8e8;
+}
+
+body.halloween .home-content,
+body.halloween .timeline-card,
+body.halloween .letter-content,
+body.halloween .compliment-card {
+  background: rgba(35, 20, 50, 0.92);
+  color: #e8d8e8;
+}
+
+body.halloween .home-content h1,
+body.halloween .section-title,
+body.halloween .timeline-card h3,
+body.halloween .letter-content h2,
+body.halloween .compliment-card h3 {
+  color: #ff7518;
+}
+
+body.halloween .home-content > p,
+body.halloween .timeline-card p,
+body.halloween #letterText,
+body.halloween .compliment-card p {
+  color: #c8b8d8;
+}
+
+body.halloween .counter-item {
+  background: linear-gradient(135deg, #3a2a4a, #2a1a3a);
+  box-shadow: 0 6px 16px rgba(255, 117, 24, 0.2);
+}
+body.halloween .counter-num { color: #ff7518; }
+body.halloween .counter-label { color: #a090b0; }
+
+body.halloween .nav { background: rgba(30, 15, 45, 0.9); }
+body.halloween .nav-link { color: #ff7518; }
+body.halloween .nav-link:hover { background: rgba(255, 117, 24, 0.15); }
+body.halloween .nav-link.active {
+  background: #ff7518;
+  color: #1a0a2e;
+}
+
+body.halloween .btn {
+  background: linear-gradient(135deg, #ff7518, #cc5500);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255, 117, 24, 0.45);
+}
+body.halloween .surprise { color: #ff7518; }
+
+body.halloween .timeline::before {
+  background: linear-gradient(to bottom, transparent, #ff7518, transparent);
+}
+body.halloween .timeline-dot {
+  background: #ff7518;
+  box-shadow: 0 0 0 4px rgba(255, 117, 24, 0.3);
+}
+body.halloween .timeline-date { color: #ff7518; }
+
+body.halloween .compliment-card::before {
+  background: linear-gradient(90deg, #ff7518, #cc5500);
+}
+
+body.halloween .envelope-body {
+  background: linear-gradient(135deg, #3a2a4a, #2a1a3a);
+}
+body.halloween .envelope-flap { border-top-color: #4a3a5a; }
+body.halloween .envelope-body p { color: #ff7518; }
+
+body.halloween .home-content {
+  position: relative;
+  overflow: visible;
+}
+
+body.halloween .home-content::before {
+  content: '🎃';
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 50px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.5));
+  transform-origin: bottom center;
+  animation: sway 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+body.halloween .home-content::after {
+  content: '🕸️';
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 40px;
+  line-height: 1;
+  pointer-events: none;
+  opacity: 0.7;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+  z-index: 3;
+}
+
+body.halloween .nav::before {
+  content: '🦇 🕷️ 🦇 🎃 🦇 🕷️ 🦇';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 6px;
+  padding-top: 6px;
+  pointer-events: none;
+  opacity: 0.85;
+  animation: floatBats 3s ease-in-out infinite;
+  z-index: 98;
+}
+
+@keyframes floatBats {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+body.halloween .home-content h1 {
+  text-shadow: 0 0 18px rgba(255, 117, 24, 0.45);
+}
+
+/* ============================================
+   ТЕМА ДНЯ РОЖДЕНИЯ (14 ФЕВРАЛЯ)
+   ============================================ */
+body.birthday {
+  background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 30%, #ffd6e8 60%, #fff0f5 100%);
+  color: #6b2a45;
+}
+
+body.birthday .home-content,
+body.birthday .timeline-card,
+body.birthday .letter-content,
+body.birthday .compliment-card {
+  background: rgba(255, 255, 255, 0.94);
+  color: #6b2a45;
+}
+
+body.birthday .home-content h1,
+body.birthday .section-title,
+body.birthday .timeline-card h3,
+body.birthday .letter-content h2,
+body.birthday .compliment-card h3 {
+  color: #e91e63;
+}
+
+body.birthday .home-content > p,
+body.birthday .timeline-card p,
+body.birthday #letterText,
+body.birthday .compliment-card p {
+  color: #7a4a5a;
+}
+
+body.birthday .counter-item {
+  background: linear-gradient(135deg, #fff0f5, #ffd6e8);
+  box-shadow: 0 6px 16px rgba(233, 30, 99, 0.2);
+}
+body.birthday .counter-num { color: #e91e63; }
+body.birthday .counter-label { color: #a06080; }
+
+body.birthday .nav { background: rgba(255, 240, 250, 0.85); }
+body.birthday .nav-link { color: #e91e63; }
+body.birthday .nav-link:hover { background: rgba(233, 30, 99, 0.12); }
+body.birthday .nav-link.active {
+  background: #e91e63;
+  color: #fff;
+}
+
+body.birthday .btn {
+  background: linear-gradient(135deg, #ff6b9d, #e91e63);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(233, 30, 99, 0.45);
+}
+body.birthday .surprise { color: #e91e63; }
+
+body.birthday .timeline::before {
+  background: linear-gradient(to bottom, transparent, #e91e63, transparent);
+}
+body.birthday .timeline-dot {
+  background: #e91e63;
+  box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.25);
+}
+body.birthday .timeline-date { color: #e91e63; }
+
+body.birthday .compliment-card::before {
+  background: linear-gradient(90deg, #ff6b9d, #e91e63);
+}
+
+body.birthday .envelope-body {
+  background: linear-gradient(135deg, #fff0f5, #ffd6e8);
+}
+body.birthday .envelope-flap { border-top-color: #ff9fbe; }
+body.birthday .envelope-body p { color: #e91e63; }
+
+/* Шарики в углах главной карточки */
+body.birthday .home-content {
+  position: relative;
+  overflow: visible;
+}
+
+body.birthday .home-content::before {
+  content: '🎈🎈🎈';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  font-size: 38px;
+  line-height: 1;
+  letter-spacing: -8px;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(233, 30, 99, 0.4));
+  animation: balloonsFloat 4s ease-in-out infinite;
+  z-index: 3;
+}
+
+body.birthday .home-content::after {
+  content: '🎂';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 48px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(233, 30, 99, 0.45));
+  animation: sway 3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes balloonsFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-8px) rotate(4deg); }
+}
+
+/* Гирлянда из сердечек под навигацией */
+body.birthday .nav::before {
+  content: '🎈 💖 🎁 💖 🎂 💖 🎈 💖 🎁';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 5px;
+  padding-top: 6px;
+  pointer-events: none;
+  opacity: 0.9;
+  animation: lightPulse 2.5s infinite alternate;
+  z-index: 98;
+}
+
+body.birthday .home-content h1 {
+  text-shadow: 0 0 14px rgba(233, 30, 99, 0.35);
+}
+
+/* ============================================
+   ОБЩИЕ АНИМАЦИИ
+   ============================================ */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@keyframes lightPulse {
+  0%   { opacity: 0.65; filter: brightness(0.85); }
+  100% { opacity: 1;    filter: brightness(1.35); }
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ
+   ============================================ */
+@media (max-width: 640px) {
+  .nav { gap: 4px; padding: 10px; }
+  .nav-link { padding: 8px 12px; font-size: 13px; }
+
+  .home-content { padding: 35px 22px; }
+  .big-heart { font-size: 54px; }
+  .home-content h1 { font-size: 24px; }
+
+  .counter-grid { grid-template-columns: repeat(2, 1fr); }
+  .counter-num { font-size: 24px; }
+
+  .section-title { font-size: 26px; }
+
+  .timeline::before { left: 20px; }
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 50px;
+    padding-right: 10px;
+    text-align: left !important;
+  }
+  .timeline-item.left  .timeline-dot,
+  .timeline-item.right .timeline-dot {
+    left: 11px !important;
+    right: auto !important;
+  }
+
+  .letter-envelope { width: 260px; height: 180px; }
+  .envelope-flap {
+    border-left:  130px solid transparent;
+    border-right: 130px solid transparent;
+    border-top:   90px solid #ff9fbe;
+  }
+  body.new-year .envelope-flap { border-top-color: #3a3a5a; }
+  body.halloween .envelope-flap { border-top-color: #4a3a5a; }
+
+  .letter-content { padding: 28px 22px; }
+  #letterText { font-size: 15px; }
+
+  /* Новогодние украшения */
+  body.new-year .home-content::before { font-size: 38px; top: 6px; right: 8px; }
+  body.new-year #greeting::before { width: 54px; height: 38px; top: -34px; }
+  body.new-year .nav::before { font-size: 11px; letter-spacing: 2px; }
+  body.new-year .nav::after  { background-size: 48px 16px; height: 16px; }
+
+  /* Хэллоуинские украшения */
+  body.halloween .home-content::before { font-size: 38px; top: 6px; right: 8px; }
+  body.halloween .home-content::after  { font-size: 28px; top: 6px; left: 8px; }
+  body.halloween .nav::before { font-size: 11px; letter-spacing: 2px; }
+
+  /* День рождения */
+  body.birthday .home-content::before { font-size: 28px; top: -6px; left: -6px; }
+  body.birthday .home-content::after  { font-size: 38px; top: 6px; right: 8px; }
+  body.birthday .nav::before { font-size: 11px; letter-spacing: 2px; }
+}
