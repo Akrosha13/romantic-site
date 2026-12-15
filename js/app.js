@@ -118,9 +118,19 @@ function spawnFloating(container, symbols, interval, className, minSize, maxSize
 
 /* ---------- Главная ---------- */
 function initHome() {
-  document.getElementById('greeting').textContent = CONFIG.greeting;
-  document.getElementById('subtitle').textContent = CONFIG.subtitle;
+  updateGreetingByTheme();
+  updateCounter();
+}
 
+function updateGreetingByTheme() {
+  const activeTheme = THEMES.find(t => document.body.classList.contains(t)) || "";
+  const themeData = CONTENT.themes[activeTheme] || CONTENT.themes[""];
+
+  document.getElementById('greeting').textContent = themeData.greeting;
+  document.getElementById('subtitle').textContent = themeData.subtitle;
+}
+
+function updateCounter() {
   const start = new Date(CONFIG.startDate).getTime();
 
   function update() {
@@ -293,6 +303,9 @@ function applyTheme(theme) {
   } else {
     spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
   }
+
+  // Обновляем приветствие под тему
+  updateGreetingByTheme();
 
   // Подсвечиваем активную кнопку
   document.querySelectorAll('.debug-buttons button').forEach(b => {
