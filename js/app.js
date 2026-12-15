@@ -165,7 +165,7 @@ function initTimeline() {
 function initCompliments() {
   const grid = document.getElementById('complimentsGrid');
 
-  CONFIG.compliments.forEach(item => {
+  CONTENT.compliments.forEach(item => {
     const el = document.createElement('div');
     el.className = 'compliment-card';
     el.innerHTML = `
@@ -217,11 +217,11 @@ function initSurprise() {
   btn.addEventListener('click', () => {
     let i;
     do {
-      i = Math.floor(Math.random() * CONFIG.phrases.length);
-    } while (i === last && CONFIG.phrases.length > 1);
+      i = Math.floor(Math.random() * CONTENT.phrases.length);
+    } while (i === last && CONTENT.phrases.length > 1);
     last = i;
 
-    out.textContent = CONFIG.phrases[i];
+    out.textContent = CONTENT.phrases[i];
     out.classList.remove('show');
     void out.offsetWidth;
     out.classList.add('show');
@@ -271,7 +271,6 @@ function initDebugPanel() {
     }
   });
 }
-}
 
 /* ---------- Применение темы ---------- */
 function applyTheme(theme) {
@@ -294,4 +293,10 @@ function applyTheme(theme) {
   } else {
     spawnFloating(container, ['❤', '💕', '💗', '♡'], 600, 'floating-heart', 12, 20);
   }
+
+  // Подсвечиваем активную кнопку
+  document.querySelectorAll('.debug-buttons button').forEach(b => {
+    const t = b.getAttribute('data-theme') || '';
+    b.classList.toggle('active', t === theme);
+  });
 }
