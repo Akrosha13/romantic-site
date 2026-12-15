@@ -1018,3 +1018,8 @@ body.birthday .home-content h1 {
   text-align: center;
   margin: 0;
 }
+/* Подсказка, что сердечко кликабельно (но только визуально — не палимся) */
+.big-heart {
+  cursor: pointer;
+  user-select: none;
+}
