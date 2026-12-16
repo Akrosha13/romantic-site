@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для тебя ❤️</title>
+
+  <!-- Фавикон-сердечко -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/garland.css">
+</head>
+<body>
+
+  <!-- Интерактивная гирлянда -->
+  <div class="garland" id="gift-garland" role="group" aria-label="Интерактивная гирлянда"></div>
+
+  <!-- Фоновые сердечки / снежинки / тыквы / конфетти -->
+  <div class="hearts-bg" id="heartsBg"></div>
+
+  <!-- Навигация -->
+  <nav class="nav">
+    <a href="#home"        class="nav-link active">Главная</a>
+    <a href="#story"       class="nav-link">История</a>
+    <a href="#compliments" class="nav-link">Комплименты</a>
+    <a href="#letter"      class="nav-link">Письмо</a>
+  </nav>
+
+  <main>
+
+    <!-- ГЛАВНАЯ -->
+    <section id="home" class="section active">
+      <div class="home-content">
+        <span class="big-heart">❤️</span>
+        <h1 id="greeting"></h1>
+        <p id="subtitle"></p>
+
+        <div class="counter">
+          <h2>Мы вместе уже</h2>
+          <div class="counter-grid">
+            <div class="counter-item">
+              <span class="counter-num" id="days">0</span>
+              <span class="counter-label">дней</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-num" id="hours">0</span>
+              <span class="counter-label">часов</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-num" id="minutes">0</span>
+              <span class="counter-label">минут</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-num" id="seconds">0</span>
+              <span class="counter-label">секунд</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn" id="surpriseBtn">Нажми на меня 💌</button>
+        <div class="surprise" id="surprise"></div>
+      </div>
+    </section>
+
+    <!-- ИСТОРИЯ -->
+    <section id="story" class="section">
+      <h1 class="section-title">Наша история</h1>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- КОМПЛИМЕНТЫ -->
+    <section id="compliments" class="section">
+      <h1 class="section-title">За что я тебя люблю</h1>
+      <div class="compliments-grid" id="complimentsGrid"></div>
+    </section>
+
+    <!-- ПИСЬМО -->
+    <section id="letter" class="section">
+      <div class="letter-envelope" id="envelope">
+        <div class="envelope-flap"></div>
+        <div class="envelope-body">
+          <span class="envelope-heart">💌</span>
+          <p>Нажми, чтобы открыть</p>
+        </div>
+      </div>
+      <div class="letter-content" id="letterContent">
+        <h2>Любимой</h2>
+        <p id="letterText"></p>
+        <p class="letter-sign">— <span id="signName"></span></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/content.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script defer src="js/garland.js"></script>
+</body>
+</html>

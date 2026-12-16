@@ -1,0 +1,117 @@
+
+/* Interactive Kotodama-style garland layer */
+.garland {
+  --spans: 3;
+  position: fixed;
+  z-index: 101;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(72px, 11vw, 124px);
+  pointer-events: none;
+  overflow: visible;
+  isolation: isolate;
+}
+.garland > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.garland .bulb-hit {
+  fill: transparent;
+  stroke: transparent;
+  pointer-events: all;
+  cursor: pointer;
+  outline: none;
+}
+.garland .bulb-hit:focus-visible {
+  fill: rgba(255,255,255,.16);
+  stroke: rgba(255,255,255,.9);
+  stroke-width: 2px;
+}
+.garland-repair {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(100% + 64px);
+  overflow: visible;
+  pointer-events: none;
+}
+.garland-cat {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.garland-cat:focus-visible {
+  outline: 2px dashed rgba(255,255,255,.9);
+  outline-offset: 3px;
+}
+.garland-flight {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(var(--defocus, 0));
+  -webkit-backdrop-filter: blur(var(--defocus, 0));
+}
+.garland-flight img,
+.garland-flight canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: center;
+  pointer-events: none;
+}
+.garland-glass {
+  position: fixed;
+  z-index: 10001;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+}
+.garland-burst {
+  position: fixed;
+  z-index: 10002;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.garland-burst i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 5px;
+  height: 9px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .garland-burst { display: none; }
+}
+
+@media (max-width: 900px) {
+  .garland { --spans: 2; }
+}
+@media (max-width: 560px) {
+  .garland { --spans: 1; }
+}

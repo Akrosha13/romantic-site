@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="72" viewBox="0 0 1260 72" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="bakelite">
+      <stop stop-color="#050c0b"/>
+      <stop offset=".13" stop-color="#162625"/>
+      <stop offset=".29" stop-color="#45544c"/>
+      <stop offset=".56" stop-color="#20312f"/>
+      <stop offset=".89" stop-color="#060f11"/>
+      <stop offset="1" stop-color="#283431"/>
+    </linearGradient>
+    <pattern id="ribs" width="1.15" height="10" patternUnits="userSpaceOnUse">
+      <path d="M.2 0V10" stroke="#010507" stroke-width=".45" opacity=".8"/>
+      <path d="M.65 0V10" stroke="#acbda9" stroke-width=".23" opacity=".56"/>
+    </pattern>
+    <radialGradient id="bloom">
+      <stop stop-color="white"/>
+      <stop offset=".09" stop-color="white" stop-opacity=".85"/>
+      <stop offset=".2" stop-color="white" stop-opacity=".41"/>
+      <stop offset=".37" stop-color="white" stop-opacity=".18"/>
+      <stop offset=".64" stop-color="white" stop-opacity=".055"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="air" maskUnits="userSpaceOnUse" x="-32" y="-17" width="64" height="64">
+      <circle cy="15" r="31" fill="url(#bloom)"/>
+    </mask>
+    <radialGradient id="tint" cx=".49" cy=".49" r=".57">
+      <stop stop-color="#fff" stop-opacity=".5"/>
+      <stop offset=".39" stop-color="#fff" stop-opacity=".07"/>
+      <stop offset=".7" stop-color="#140005" stop-opacity=".24"/>
+      <stop offset=".9" stop-color="#12000a" stop-opacity=".64"/>
+      <stop offset="1" stop-color="#14010d" stop-opacity=".12"/>
+    </radialGradient>
+    <radialGradient id="hot">
+      <stop stop-color="#fffde1"/>
+      <stop offset=".29" stop-color="#fff5c3" stop-opacity=".8"/>
+      <stop offset=".56" stop-color="#ffe9ad" stop-opacity=".37"/>
+      <stop offset="1" stop-color="#fff1d2" stop-opacity="0"/>
+    </radialGradient>
+    <path id="glass" d="M-3.1 7.3C-5 10.1-5.8 13.2-4.6 16.8Q-3.4 20.5-.65 22.8Q.05 23.45.87 22.7C5.7 18.1 6.35 12.8 3.15 7.3Z"/>
+    <g id="socket">
+      <!-- Пластмассовый патрон, утолщение ободка и тень под ним. -->
+      <path d="M-3.3 7.5L-3.6.1Q-3.7-1.6-2-1.6H2Q3.4-1.6 3.4 0L3.55 7.5Z" fill="url(#bakelite)" stroke="#05080b" stroke-width=".6"/>
+      <path d="M-3.35-.4H3.2V6H-3.35Z" fill="url(#ribs)"/>
+      <path d="M-3.35-.75Q-1.3-1.45 2.8-1" fill="none" stroke="#a9b5b1" stroke-width=".5" opacity=".55"/>
+      <path d="M-3.6 5.55L-4.45 7.7Q-.1 8.3 4.4 7.7L3.6 5.55Z" fill="url(#bakelite)" stroke="#020604" stroke-width=".35"/>
+    </g>
+    <g id="broken">
+      <path d="M-3 7L-3.7 11.6 -1.6 9.2 -.5 10 1.4 8.4 3.2 10.4 3 7Z" fill="currentColor" fill-opacity=".26" stroke="#dfeaff" stroke-opacity=".46" stroke-width=".5"/>
+      <path d="M-1 8L-1.5 12.5 M.8 8L1 11 2.4 11.8" fill="none" stroke="#978678" stroke-width=".6"/>
+      <use href="#socket"/>
+    </g>
+    <g id="lamp">
+      <use href="#glass" fill="currentColor"/>
+      <use href="#glass" fill="url(#tint)" stroke="#0c050c" stroke-opacity=".44" stroke-width=".45"/>
+      <path d="M-3.5 8Q0 9.5 3.5 8L4.2 6H-4.3Z" fill="#13040c" opacity=".64"/>
+      <use href="#socket"/>
+      <path d="M-3.8 7.4Q-.1 7.9 4.1 7.4" fill="none" stroke="currentColor" stroke-width=".65" opacity=".64"/>
+      <!-- Внутренние выводы и отражения на изогнутом стекле. -->
+      <path d="M-1 8L-1.4 12.2 -2 14M.5 8L.7 12.6 1.95 14.3" stroke="#260d0f" opacity=".63" stroke-width=".46" fill="none"/>
+      <path d="M-3 9Q-5.5 13-3.4 17.4Q-4 14-2.7 11Z" fill="#fffdf3" opacity=".55"/>
+      <path d="M2.65 10Q4.95 12.1 3.65 16.6L3.3 12.55Z" fill="#fff" opacity=".32"/>
+      <path d="M-2.1 18Q-1.2 20.5.2 21.65M-3 10.7L-3.4 11.9M1.5 9.8L2 11" fill="none" stroke="#fff9ee" stroke-opacity=".73" stroke-width=".47"/>
+    </g>
+    <g id="light">      <circle cy="15" r="31" fill="currentColor" mask="url(#air)"/>      <ellipse cy="15.3" rx="4.85" ry="5.1" fill="url(#hot)"/>      <path d="M-2.2 13.8L-.5 16.25 .45 14.9 1.6 16.1 2.12 14" stroke="#fff" stroke-width=".88" stroke-linejoin="round" fill="none"/>      <path d="M-3.8 14.3L-2.6 15.7M2.9 16.4L3.9 15.2" stroke="#fff9c9" stroke-width=".46"/>
+    </g>
+    <!-- Две жилы немного расходятся у патронов, как у витого шнура. -->
+    <path id="wire" d="M0 10 Q37 16 81 19 T151 24 Q177 26.4 205 26 T264 25 Q301 23.7 325 22 T387 15.4 L420 10
+      Q464 17 510 22.6 T591 26.8 Q619 28.5 668 27 Q717 26.2 761 21 T840 10
+      Q874 17.5 915 18.5 Q948 22 979 22.2 Q1026 25.3 1061 24.3 Q1100 25.2 1136 23 T1212 16.5 L1260 10"/>
+    <path id="return" d="M0 11 Q23 10.2 36 15 Q70 21.8 98 18.8 Q118 22.5 157 25.1 Q174 26.8 211 24.5 Q231 27.1 264 26.7 Q309 20.2 328 23.1 Q367 20 386 14 L420 11
+      Q441 11.5 452 16.4 Q478 21 509 20.8 Q533 25.2 564 26.9 Q586 28 618 26.2 Q652 29.5 674 28 Q702 24.1 724 25.1 Q763 23.1 785 16.2 L840 11
+      Q861 11.4 873 15.9 Q907 21.7 931 18.8 Q950 23 986 23.8 Q1024 22.7 1043 25.8 Q1076 24.4 1103 23.3 Q1130 26 1167 21 Q1192 15.9 1224 16.3 L1260 11"/>
+    <g id="hook">
+      <path d="M-5 4V10Q-4 15 0 14Q4 14 5 10V4" stroke="#06070a" stroke-width="2.6" fill="none"/>
+      <path d="M-5 4V10Q-4 14 0 14Q4 14 5 10V4" stroke="#888588" stroke-width=".8" fill="none"/>
+    </g>
+  </defs>
+  <g id="cord">
+    <g fill="none" stroke-linecap="round">
+      <use href="#return" stroke="#06090d" stroke-width="2.3"/>
+      <use href="#return" stroke="#535d5c" stroke-width=".66" y="-.45"/>
+      <use href="#wire" stroke="#040808" stroke-width="2.25"/>
+      <use href="#wire" stroke="#253734" stroke-width="1.35"/>
+      <use href="#wire" stroke="#afb8ad" stroke-opacity=".62" stroke-width=".5" y="-.5"/>
+    </g>
+    <use href="#hook"/><use href="#hook" x="420"/><use href="#hook" x="840"/><use href="#hook" x="1260"/>
+  </g>
+</svg>
